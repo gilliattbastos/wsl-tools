@@ -145,12 +145,17 @@ EOF
 
 # Atualizar usuário e grupo de todas as instalações do PHP-FPM
 echo "🔄 Atualizando usuário e grupo em todas as instalações do PHP-FPM..."
-for PHP_FPM_CONF in /etc/php/*/fpm/pool.d/*.conf; do
-    echo "🔧 Atualizando $PHP_FPM_CONF..."
-    sed -i "s/^user = .*/user = $USER_NAME/" "$PHP_FPM_CONF"
-    sed -i "s/^group = .*/group = $USER_NAME/" "$PHP_FPM_CONF"
-    sed -i "s|^listen = .*|listen = /run/php/php8.1-fpm-$USER_NAME.sock|" "$PHP_FPM_CONF"
+PHP_VERSOES=("5.6" "7.4" "8.1" "8.2" "8.3" "8.4")
+
+for v in "${PHP_VERSOES[@]}"; do
+    for PHP_FPM_CONF in /etc/php/$v/fpm/pool.d/*.conf; do
+        echo "⚙️ Atualizando $PHP_FPM_CONF..."
+        sed -i "s/^user = .*/user = $USER_NAME/" "$PHP_FPM_CONF"
+        sed -i "s/^group = .*/group = $USER_NAME/" "$PHP_FPM_CONF"
+        sed -i "s|^listen = .*|listen = /run/php/php$v-fpm-$USER_NAME.sock|" "$PHP_FPM_CONF"
+    done
 done
+
 
 # Reiniciar serviços PHP-FPM
 echo "🔄 Reiniciando serviços PHP-FPM..."

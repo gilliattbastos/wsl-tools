@@ -19,7 +19,7 @@ O filesystem do Windows aparece em /mnt/c, /mnt/d
 # Para verificar a versão do Ubuntu dentro da instancia
 lsb_release -a
 
-# Para criar um host, editar os arquivo dentro da instancia
+# Para criar um host, editar os arquivo dentro da instanciahttps://github.com/gilliattbastos/wsl-tools.git
 # nano /mnt/c/Windows/System32/drivers/etc/hosts
 172.24.224.176 www.maifir.local maifir.local
 
